@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Миссия: подарок для Ксюши 💗</title>
+<style>
+:root{--pink:#ef9fbd;--deep:#9d4f73;--ink:#54364a;--cream:#fff8f4;--lilac:#eee5ff;--mint:#e6f6ed}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#ffe1ed 0 10%,transparent 28%),radial-gradient(circle at 90% 80%,#e9e1ff 0 8%,transparent 28%),linear-gradient(135deg,#fff8f4,#fff0f6 55%,#f7f1ff);overflow-x:hidden}
+button,input{font:inherit}
+button{border:0;cursor:pointer}
+.wrap{width:min(760px,92vw);margin:0 auto;padding:28px 0 46px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:.88rem;color:#98627c}
+.brand{font-weight:900;letter-spacing:.04em}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#e8c8d7}.dots i.on{background:#bd6d92}
+.panel{background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #a75e7c1c;border-radius:30px;padding:clamp(22px,5vw,42px);backdrop-filter:blur(8px);text-align:center;position:relative}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;font-weight:900;color:#b66c8e;text-transform:uppercase}
+h1{font-size:clamp(2rem,7vw,3.55rem);line-height:1.05;margin:14px 0;color:var(--deep)}
+h2{font-size:clamp(1.45rem,5vw,2.1rem);margin:10px 0 16px;color:var(--deep)}
+p{line-height:1.6}
+.sub{font-size:1.06rem;max-width:540px;margin:0 auto 22px}
+.art{font-size:clamp(4rem,14vw,7rem);margin:12px auto 6px;filter:drop-shadow(0 8px 8px #c9799b26)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:17px;background:linear-gradient(135deg,#e88eae,#c96d96);color:white;font-weight:850;box-shadow:0 8px 0 #ad587c;transition:.15s;min-height:50px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 0 #ad587c}
+.btn:active{transform:translateY(4px);box-shadow:0 4px 0 #ad587c}
+.btn.alt{background:#fff;color:var(--deep);box-shadow:0 6px 0 #ead8e1;border:1px solid #f1dce5}
+.btn.small{padding:10px 15px;min-height:42px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:22px 0 8px}
+.option{padding:15px 12px;border-radius:16px;background:#fff;border:2px solid #f2dce6;color:#71445b;font-weight:750;min-height:58px;transition:.15s}
+.option:hover{border-color:#d98eac;background:#fff7fa;transform:translateY(-1px)}
+.option:disabled{opacity:.55;cursor:default}
+.feedback{margin:18px auto 0;padding:16px;border-radius:18px;background:#fff1f6;border:1px solid #f3d4e1;max-width:560px;font-weight:700;line-height:1.5;animation:pop .25s ease}
+.feedback.good{background:#effaf3;border-color:#ccebd7;color:#386b4d}
+.feedback.bad{color:#8b4c6a}
+.hint{display:inline-block;background:#fff2c9;border:1px dashed #e2bd68;border-radius:12px;padding:9px 13px;font-size:.9rem;margin:6px 0 12px}
+.field{width:100%;max-width:300px;text-align:center;font-size:1.6rem;letter-spacing:.28em;padding:14px;border:2px solid #edcddd;border-radius:16px;color:var(--deep);background:#fff;outline:none}
+.field:focus{border-color:#c96d96;box-shadow:0 0 0 4px #f7dce8}
+.clues{display:grid;gap:10px;text-align:left;margin:20px auto;max-width:520px}
+.clue{background:#fff7fa;border:1px solid #f1dbe5;border-radius:16px;padding:14px 16px}
+.clue b{color:#a75379}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.note{font-size:.85rem;color:#9b7890;margin-top:18px}
+.checkline{display:flex;gap:12px;align-items:center;justify-content:center;background:#fff;border:1px solid #f0d7e2;border-radius:16px;padding:16px;margin:22px auto;max-width:440px;text-align:left;font-weight:750}
+.checkline input{width:22px;height:22px;accent-color:#c96d96}
+.certificate{border:3px double #c49a70;border-radius:18px;padding:24px 18px;background:linear-gradient(145deg,#fffaf0,#f8eadc);color:#78563d;max-width:520px;margin:22px auto;position:relative}
+.certificate:before,.certificate:after{content:"✧";position:absolute;color:#c49a70;font-size:26px}.certificate:before{top:10px;left:14px}.certificate:after{bottom:10px;right:14px}
+.certificate .big{font-size:clamp(2.4rem,9vw,4rem);font-weight:950;letter-spacing:.05em;margin:10px 0}
+.certificate .salon{font-size:1.8rem;font-weight:900;color:#966744}
+.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:#39233488;display:grid;place-items:center;padding:20px;z-index:5;animation:fade .18s ease}
+.modal{background:#fff9fc;border-radius:26px;padding:28px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 25px 80px #30152655;animation:pop .2s ease}
+.modal h2{font-size:2rem;margin:6px 0}
+.modal .face{font-size:3.5rem}
+@keyframes pop{from{transform:scale(.94);opacity:.2}to{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:520px){.options{grid-template-columns:1fr}.panel{border-radius:24px}.wrap{padding-top:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">💗 МИССИЯ: ПОДАРОК</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+  <main class="panel">
+    <section id="welcome">
+      <div class="eyebrow">✦ особенное послание ✦</div>
+      <div class="art">🎀🎁</div>
+      <h1>Привет, Ксюша!</h1>
+      <p class="sub">Настало время для твоего подарка… Но сначала тебя ждёт небольшое приключение. Проверим, насколько хорошо ты знаешь одного Илью? 😏</p>
+      <button class="btn" onclick="startQuiz()">Начать приключение 💞</button>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <div class="eyebrow" id="qcount">ВОПРОС 1 ИЗ 5</div>
+      <h2 id="question"></h2>
+      <div id="questionHint"></div>
+      <div class="options" id="options"></div>
+      <div id="feedback" class="hidden"></div>
+      <div class="row"><button id="next" class="btn hidden" onclick="nextQuestion()">Дальше 💗</button></div>
+      <p class="note">Ошибаться можно. Сдаваться нельзя 😌</p>
+    </section>
+
+    <section id="transition" class="hidden">
+      <div class="art">🧠✨</div>
+      <h1>Переходим к вопросам посложнее!</h1>
+      <p class="sub">Разминка закончилась. Ксюша, соберись, дальше будет интереснее 😁</p>
+      <button class="btn" onclick="showQuestion(2)">Я готова!</button>
+    </section>
+
+    <section id="password" class="hidden">
+      <div class="eyebrow">УРОВЕНЬ 2 · СЕКРЕТНЫЙ КОД</div>
+      <div class="art">🔐💌</div>
+      <h2>Ксюша, ты почти у цели!</h2>
+      <p class="sub">Подарок спрятан за секретным кодом. Разгадай три подсказки и собери шесть цифр.</p>
+      <div class="clues">
+        <div class="clue"><b>① Начало нашей истории</b><br>Число, которым отмечена дата начала наших отношений.</div>
+        <div class="clue"><b>② Та самая песня 🎵</b><br>Название песни Baby Keem, которая ассоциируется у Ильи с тобой. Подсказка: это ещё и число.</div>
+        <div class="clue"><b>③ Школьный финал</b><br>Последние две цифры года, когда Илья окончил школу.</div>
+      </div>
+      <input id="code" class="field" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="Секретный код">
+      <div id="codeFeedback" class="feedback hidden"></div>
+      <div class="row"><button class="btn" onclick="checkCode()">Открыть замок 🔓</button></div>
+    </section>
+
+    <section id="squats" class="hidden">
+      <div class="eyebrow">УРОВЕНЬ 3 · ФИНАЛЬНОЕ ИСПЫТАНИЕ</div>
+      <div class="art">🏋️‍♀️🍑</div>
+      <h2>Ксюша, ты отлично потрудилась мозгами!</h2>
+      <p class="sub">И моё последнее задание для тебя самое важное, от него зависит получишь ты подарок или нет. Так как ты уже качок - присядь 5 раз, я считаю 😁</p>
+      <label class="checkline"><input type="checkbox" id="done" onchange="confirmSquats(this.checked)"> <span>Я честно выполнила 5 приседаний!</span></label>
+      <p class="note">Илья верит в тебя. Но проверка на честность всё равно будет 🤨</p>
+    </section>
+
+    <section id="gift" class="hidden">
+      <div class="eyebrow">МИССИЯ ВЫПОЛНЕНА</div>
+      <div class="art">🎉💗🎉</div>
+      <h1>УРА, КСЮША!</h1>
+      <p class="sub">Фух, ну что, после таких приседаний можно и на массаж сгонять.<br>Ой, а тут, как раз вот такое тебя ждет 😁</p>
+      <div class="certificate">
+        <div class="eyebrow">ПОДАРОЧНЫЙ СЕРТИФИКАТ</div>
+        <div style="font-size:2.4rem;margin:10px">🌸</div>
+        <div style="font-size:1.15rem;font-weight:800">Для самой любимой Ксюши</div>
+        <div class="salon">ТайРай</div>
+        <div class="big">90 МИНУТ</div>
+        <div style="font-size:1.08rem;font-weight:750">Расслабляющего массажа</div>
+        <div style="margin-top:22px;font-style:italic">С любовью, Илья ❤️</div>
+      </div>
+      <p class="sub">Ты заслужила отдых, заботу и полное расслабление. Люблю тебя! 💞</p>
+      <button class="btn alt" onclick="restart()">Пройти квест ещё раз ↻</button>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="face">🤨</div>
+    <h2 id="modalTitle">ТОЧНО СДЕЛАЛА?</h2>
+    <p>Илья просил перепроверить… 😁</p>
+    <div class="row">
+      <button class="btn" onclick="acceptSquats()">ДА, КОНЕЧНО!</button>
+      <button class="btn alt" onclick="cancelSquats()">НУ ЛАДНО...</button>
+    </div>
+  </div>
+</div>
+<script>
+const questions = [
+ {q:"Где прошло наше первое свидание?",a:["Битцевский лес","Океанариум","Суши ресторан","Кино"],correct:0,wrong:{1:"Да, были там, помню, но это не первое свидание!",2:"Ну хоть бы поесть тебя сводил, а не в ТО место...",3:"Почти, пошли туда сразу после ТОГО места"},good:"Да уж, сомнительное место для свидания, он точно не маньяк?"},
+ {q:"Какой у меня любимый номер?",a:["12","24","23","77"],correct:2,hint:"💡 Подсказка: цифра есть на дате моего рождения.",wrong:{0:"Мой номер во всех юношеских командах, но не мой любимый",1:"Любимый номер моего брата, но не мой",3:"Красивый номер, но не мой любимый"},good:"Вообще-то эта цифра красуется на моей футболке Юнион"},
+ {q:"Как ты у меня записана в телефоне?",a:["Ксения Ильинична","Любимый Артур","Любимые Ксюшки","Самый любимый Ксюшкинс"],correct:3,wrong:{0:"Было такое до определенного периода",1:"АРТУУУУУР",2:"Это правда, вы мои любимые ксюшки, но записаны вы не так"},good:"А ты смышленный другалек"},
+ {q:"Что, по моему мнению, является самым важным для тебя перед сном?",a:["Один вилли","Пять минуточек","Полистать рилсы",'Выпить чай "сон"'],correct:0,wrong:{1:"Тоже важно, согласен, но не так важно",2:"Любимое занятие не равно важное!!!",3:"Он не так долго с нами, так что не достоин такого звания"},good:"Один вилли и все счастливы хыыый"},
+ {q:"Сколько закреплённых сообщений в Телеграме у нас на данный момент?",a:["967","2049","1307","504"],correct:2,wrong:{0:"Хыыы сыкс севен",1:"Ну это чет перебор, мы не настолько важной информацией делимся",3:"Чет маловато"},good:"Мда уж, что там такого важного, кстати всего у нас уже больше 300к сообщений!!!"}
+];
+let current=0,locked=false;
+function show(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function setDots(n){document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<=n))}
+function startQuiz(){show("quiz");showQuestion(0)}
+function showQuestion(i){
+ show("quiz");
+ current=i;locked=false;setDots(i);
+ const q=questions[i];document.getElementById("qcount").textContent=`ВОПРОС ${i+1} ИЗ 5`;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("questionHint").innerHTML=q.hint?`<div class="hint">${q.hint}</div>`:"";
+ const opts=document.getElementById("options");opts.innerHTML="";
+ q.a.forEach((answer,index)=>{const b=document.createElement("button");b.className="option";b.textContent=answer;b.onclick=()=>choose(index);opts.appendChild(b)});
+ document.getElementById("feedback").className="hidden";document.getElementById("next").classList.add("hidden");
+}
+function choose(index){
+ if(locked)return;
+ const q=questions[current],fb=document.getElementById("feedback");
+ if(index!==q.correct){fb.textContent=q.wrong[index];fb.className="feedback bad";return}
+ locked=true;document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+ fb.textContent="💗 "+q.good;fb.className="feedback good";
+ document.getElementById("next").classList.remove("hidden");
+}
+function nextQuestion(){
+ if(current===1){show("transition");setDots(2);return}
+ if(current===4){show("password");setDots(3);return}
+ showQuestion(current+1);
+}
+function checkCode(){
+ const val=document.getElementById("code").value.trim(),fb=document.getElementById("codeFeedback");
+ if(val==="121621"){show("squats");setDots(4);document.getElementById("code").value=""}
+ else{fb.textContent="Не-а, замочек пока не поддаётся. Вспомни три подсказки и попробуй ещё раз 💗";fb.className="feedback bad"}
+}
+function confirmSquats(checked){if(checked)document.getElementById("modal").classList.remove("hidden")}
+function cancelSquats(){document.getElementById("modal").classList.add("hidden");document.getElementById("done").checked=false}
+function acceptSquats(){document.getElementById("modal").classList.add("hidden");show("gift");setDots(4);confetti()}
+function confetti(){for(let i=0;i<24;i++){const e=document.createElement("span");e.textContent=["💗","✨","🎀","🌸"][i%4];e.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;font-size:${16+Math.random()*18}px;z-index:8;pointer-events:none;animation:fall ${2+Math.random()*2}s linear forwards`;document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
+const style=document.createElement("style");style.textContent="@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}";document.head.appendChild(style);
+function restart(){current=0;document.getElementById("done").checked=false;document.getElementById("codeFeedback").className="hidden";show("welcome");setDots(0)}
+</script>
+</body>
+</html>
